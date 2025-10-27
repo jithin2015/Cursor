@@ -1,0 +1,85 @@
+@model PurchaseOrderApp.Models.PurchaseOrder
+@{
+    ViewData["Title"] = "Create Purchase Order";
+}
+
+<h1>Create Purchase Order</h1>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="SupplierName" class="form-label"></label>
+        <input asp-for="SupplierName" class="form-control" />
+        <span asp-validation-for="SupplierName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="OrderDate" class="form-label"></label>
+        <input asp-for="OrderDate" class="form-control" type="date" />
+        <span asp-validation-for="OrderDate" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Status" class="form-label"></label>
+        <select asp-for="Status" class="form-select" asp-items="Html.GetEnumSelectList<PurchaseOrderApp.Models.PurchaseOrderStatus>()"></select>
+        <span asp-validation-for="Status" class="text-danger"></span>
+    </div>
+
+    <h4>Lines</h4>
+    <table class="table" id="lines-table">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Unit Price</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @for (int i = 0; i < Model.Lines.Count; i++)
+        {
+            <tr>
+                <td>
+                    <input name="Lines[@i].ItemName" class="form-control" value="@Model.Lines.ElementAt(i).ItemName" />
+                </td>
+                <td>
+                    <input name="Lines[@i].Quantity" type="number" min="1" class="form-control" value="@Model.Lines.ElementAt(i).Quantity" />
+                </td>
+                <td>
+                    <input name="Lines[@i].UnitPrice" type="number" step="0.01" class="form-control" value="@Model.Lines.ElementAt(i).UnitPrice" />
+                </td>
+                <td>
+                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="removeLine(this)">Remove</button>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    <p>
+        <button type="button" class="btn btn-outline-primary" onclick="addLine()">Add line</button>
+    </p>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function addLine() {
+            const tbody = document.querySelector('#lines-table tbody');
+            const idx = tbody.children.length;
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><input name="Lines[${idx}].ItemName" class="form-control" /></td>
+                <td><input name="Lines[${idx}].Quantity" type="number" min="1" class="form-control" value="1" /></td>
+                <td><input name="Lines[${idx}].UnitPrice" type="number" step="0.01" class="form-control" value="0.00" /></td>
+                <td><button type="button" class="btn btn-sm btn-outline-danger" onclick="removeLine(this)">Remove</button></td>`;
+            tbody.appendChild(tr);
+        }
+        function removeLine(btn) {
+            btn.closest('tr').remove();
+        }
+    </script>
+}

@@ -1,1 +1,28 @@
+PurchaseOrderApp - ASP.NET Core MVC (EF Core, SQL Server)
 
+Prereqs
+- .NET 8 SDK
+- SQL Server (local or remote)
+
+Setup
+1) Update connection string in `PurchaseOrderApp/appsettings.json` > `ConnectionStrings:DefaultConnection`.
+   Example: `Server=localhost;Database=PurchaseOrderDb;User Id=sa;Password=Your_password123;TrustServerCertificate=True;`
+2) Create schema in SQL Server:
+   - Run the generated script `purchase_order_schema.sql` in SQL Server (SSMS/Azure Data Studio), or
+   - From CLI: `cd PurchaseOrderApp && dotnet ef database update`
+
+Run
+- `dotnet run --project PurchaseOrderApp`
+- Open `https://localhost:5001` (or the URL shown in console).
+- Use navbar link "Purchase Orders" to manage POs.
+
+What’s included
+- Models: `PurchaseOrder`, `PurchaseOrderLine` with validation
+- DbContext: `Data/AppDbContext`
+- Controller: `Controllers/PurchaseOrdersController`
+- Views: `Views/PurchaseOrders/*` (CRUD with line items)
+- Migrations and `purchase_order_schema.sql` DDL
+
+Notes
+- If `dotnet ef` is not found, ensure `/home/ubuntu/.dotnet/tools` (or your tools path) is on PATH.
+- For dev only, `TrustServerCertificate=True` disables certificate validation; adjust for production.
