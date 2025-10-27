@@ -1,1 +1,31 @@
+Purchase Order App (ASP.NET Core MVC + SQL Server)
 
+Prereqs
+- .NET 8 SDK installed
+- SQL Server reachable (local or remote)
+
+Quick start
+1) Build and run
+   - Linux/macOS: /home/ubuntu/.dotnet/dotnet run --project ./PurchaseOrderApp
+   - Windows: dotnet run --project .\PurchaseOrderApp
+
+2) Browse
+   - http(s)://localhost:5000 or http(s)://localhost:5173 (console shows exact)
+   - Use nav link "Purchase Orders" to create and view orders
+
+Database
+- Connection string is in PurchaseOrderApp/appsettings.json under ConnectionStrings:DefaultConnection
+- Defaults to: Server=localhost,1433;Database=PurchaseOrderDb;User Id=sa;Password=Your_password123;TrustServerCertificate=True;
+- On first run, the app will EnsureCreated and seed sample Suppliers/Products.
+
+EF Core
+- Models: Supplier, Product, PurchaseOrder, PurchaseOrderItem
+- DbContext: Data/ApplicationDbContext.cs
+- For production, switch EnsureCreated to Migrations and run:
+  - dotnet tool install --global dotnet-ef
+  - dotnet ef migrations add InitialCreate --project PurchaseOrderApp --startup-project PurchaseOrderApp --output-dir Data/Migrations
+  - dotnet ef database update --project PurchaseOrderApp --startup-project PurchaseOrderApp
+
+Notes
+- The create order page allows adding items with optional unit price override; otherwise product price is used.
+- Adjust seeding or connection string as needed for your environment.

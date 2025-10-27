@@ -1,0 +1,32 @@
+@model IEnumerable<PurchaseOrderApp.Models.PurchaseOrder>
+@{
+    ViewData["Title"] = "Purchase Orders";
+}
+
+<h1>Purchase Orders</h1>
+<p>
+    <a class="btn btn-primary" asp-action="Create">New Purchase Order</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Order #</th>
+            <th>Supplier</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var order in Model)
+        {
+            <tr>
+                <td>@order.OrderNumber</td>
+                <td>@order.Supplier?.Name</td>
+                <td>@order.OrderDate.ToString("yyyy-MM-dd")</td>
+                <td>@order.Status</td>
+                <td>@order.Items.Sum(i => i.LineTotal).ToString("C")</td>
+            </tr>
+        }
+    </tbody>
+</table>
